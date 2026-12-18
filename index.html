@@ -32,6 +32,21 @@ body.style-reading .footer{color:#5f503d}
 body.dark.style-antique .page,body.dark.style-antique .page.left,body.dark.style-antique .page.right{background-color:#30271c;background-image:repeating-linear-gradient(0deg,#d2b47a09 0,#d2b47a09 1px,transparent 1px,transparent 5px)}
 body.dark.style-reading{background:linear-gradient(135deg,#28231d,#17130f)}
 body.dark.style-reading .page.left,body.dark.style-reading .page.right{background:#302a22;border-color:#66573f}
+
+body.style-scroll{background:radial-gradient(ellipse at 50% 0,#755536 0,#2b1c12 76%)}
+body.style-scroll main{max-width:900px}
+body.style-scroll .book{display:block;min-height:0;filter:drop-shadow(0 18px 24px #09060499)}
+body.style-scroll .spine{display:none}
+body.style-scroll .page{display:block;padding:clamp(28px,6vw,64px);background-color:#f0dfba;background-image:radial-gradient(ellipse at 12% 10%,#fff8df88,transparent 38%),radial-gradient(ellipse at 90% 85%,#b68b4a22,transparent 42%),repeating-linear-gradient(0deg,#75552a0b 0,#75552a0b 1px,transparent 1px,transparent 5px);border:0;color:#38291d}
+body.style-scroll .page.left{border-radius:12px 12px 0 0;border-top:12px solid #986d3e;background-image:radial-gradient(ellipse at 12% 10%,#fff8df88,transparent 38%),repeating-linear-gradient(0deg,#75552a0b 0,#75552a0b 1px,transparent 1px,transparent 5px)}
+body.style-scroll .page.right{border-radius:0 0 12px 12px;border-top:1px dashed #b69a6e;background-image:radial-gradient(ellipse at 90% 85%,#b68b4a22,transparent 42%),repeating-linear-gradient(0deg,#75552a0b 0,#75552a0b 1px,transparent 1px,transparent 5px)}
+body.style-scroll .page:before{inset:14px;border:1px solid #c5a779;border-top:0;border-bottom:0}
+body.style-scroll .pageNo{display:none}
+body.style-scroll .page.right{min-height:360px}
+body.dark.style-scroll .page,body.dark.style-scroll .page.left,body.dark.style-scroll .page.right{background-color:#30271c;background-image:repeating-linear-gradient(0deg,#d2b47a09 0,#d2b47a09 1px,transparent 1px,transparent 5px);color:#ead9b9}
+body.dark.style-scroll .page:before{border-color:#66543a}
+body.dark.style-scroll .page.right{border-top-color:#66543a}
+
 @media(max-width:760px){body.style-reading .book{grid-template-columns:1fr}body.style-reading .page.right{margin-top:10px}body.style-reading .page{border-radius:8px}}
 
 body.dark{--paper:#2b261f;--paper2:#342d24;--ink:#ead9b9;--muted:#b39a74;--line:#816b4b;background:radial-gradient(ellipse at 50% 0,#403326 0,#17130f 70%);--gold:#d0b078}
@@ -84,11 +99,11 @@ $("articleBody").textContent=en?x.enDesc:x.desc;
 $("search").addEventListener("input",renderEntries);
 $("lang").onclick=()=>{en=!en;$("lang").textContent=en?"RU":"EN";render();$("rightEyebrow").textContent=en?"Welcome":"Добро пожаловать";$("articleTitle").textContent=en?"Every legend has a beginning":"У каждой легенды есть начало";$("articleBody").textContent=en?"This is an open encyclopedia of imagined worlds — a place to collect information about characters, places, events, objects, creatures, and concepts from books and original settings.\n\nChoose an entry in the catalogue to read it.\n\nThe current catalogue contains demonstration examples only. It does not contain official information about any book series.":"Это открытая энциклопедия вымышленных миров — место, где можно собирать сведения о персонажах, местах, событиях, предметах, существах и понятиях из книг и авторских вселенных.\n\nВыберите запись в каталоге слева, чтобы прочитать статью.\n\nМатериалы, которые сейчас находятся в каталоге, — демонстрационные примеры оформления. Здесь ещё нет официальных сведений о каких-либо книжных циклах."};
 
-const styles=["book","antique","reading"];
+const styles=["book","antique","reading","scroll"];
 let styleIndex=0;
-const styleNames={ru:["Стиль: Книга","Стиль: Фолиант","Стиль: Читальный зал"],en:["Style: Book","Style: Antique","Style: Reading"]};
+const styleNames={ru:["Стиль: Книга","Стиль: Фолиант","Стиль: Читальный зал","Стиль: Свиток"],en:["Style: Book","Style: Antique","Style: Reading","Style: Scroll"]};
 function applyStyle(){
-document.body.classList.remove("style-antique","style-reading");
+document.body.classList.remove("style-antique","style-reading","style-scroll");
 if(styles[styleIndex]!=="book")document.body.classList.add("style-"+styles[styleIndex]);
 $("style").textContent=styleNames[en?"en":"ru"][styleIndex];
 try{localStorage.setItem("eow-style",styles[styleIndex])}catch(e){}
