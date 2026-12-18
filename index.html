@@ -159,6 +159,107 @@ body.style-scroll .book.is-open{
   body.style-reading .book.is-open{grid-template-columns:1fr;gap:10px}
 }
 
+
+/* Новая кожаная обложка — только для варианта «Книга» */
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed{
+  display:block;
+  width:min(420px,86vw);
+  height:auto;
+  aspect-ratio:0.76;
+  min-height:0;
+  margin:14px auto 30px;
+  overflow:hidden;
+  border-radius:8px 13px 13px 8px;
+  background:linear-gradient(100deg,#160e09 0%,#3a2517 8%,#62401f 22%,#493019 70%,#21150e 100%);
+  box-shadow:inset 8px 0 14px #080503,inset -7px 0 10px #b18a5533,0 24px 38px #080503bb;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .spine{
+  display:none!important;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .book-cover{
+  left:0;width:100%;height:100%;
+  border-radius:8px 13px 13px 8px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 48% 42%,#a77a3d24,transparent 55%),
+    radial-gradient(ellipse at 15% 15%,#d2a65b18,transparent 38%),
+    repeating-linear-gradient(0deg,#e0b66b0a 0,#e0b66b0a 1px,transparent 1px,transparent 4px),
+    linear-gradient(105deg,#21150e 0%,#62401f 28%,#493019 72%,#21150e 100%);
+  box-shadow:inset 8px 0 16px #0b0705aa,inset -7px 0 13px #d4a55a22,0 10px 24px #09050399;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .book-cover:before{
+  inset:10px;border:1px solid #80613a;outline:1px solid #24170e;outline-offset:-5px;border-radius:5px;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .book-cover:after{
+  width:23px;background:linear-gradient(90deg,#0c0806,#6b4927 48%,#160e09);border-right:1px solid #b08b54;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .cover-front{
+  padding:12% 8%;
+  background:linear-gradient(90deg,#170f0a22,transparent 16%,#d1a45a08 50%,#120b0722);
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .cover-title,
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .cover-subtitle,
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .cover-ornament,
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .cover-emblem{display:none}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .cover-new-title{
+  position:absolute;z-index:3;left:13%;right:13%;top:39%;
+  padding:15px 8px;
+  color:#d8c39a;text-align:center;
+  font:bold clamp(20px,5.1vw,29px)/1.35 Georgia,serif;
+  letter-spacing:.10em;
+  text-shadow:0 2px 1px #100904,0 0 8px #d4aa6033;
+  border-top:1px solid #a18150;border-bottom:1px solid #a18150;
+  background:linear-gradient(90deg,transparent,#21150d66 18%,#21150d88 50%,#21150d66 82%,transparent);
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .cover-corner{
+  position:absolute;z-index:4;width:19%;height:10%;
+  background:linear-gradient(135deg,#17110d,#765b39 32%,#302116 70%,#100b08);
+  border:2px ridge #806542;
+  box-shadow:0 2px 5px #080503,inset 0 0 0 3px #21170f,inset 0 0 0 4px #a18456;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .corner-tl{top:2%;left:2%;clip-path:polygon(0 0,100% 0,100% 24%,76% 24%,76% 100%,0 100%)}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .corner-tr{top:2%;right:2%;clip-path:polygon(0 0,100% 0,100% 100%,24% 100%,24% 24%,0 24%)}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .corner-bl{bottom:2%;left:2%;clip-path:polygon(0 0,24% 0,24% 76%,100% 76%,100% 100%,0 100%)}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .corner-br{bottom:2%;right:2%;clip-path:polygon(76% 0,100% 0,100% 100%,0 100%,0 76%,76% 76%)}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .cover-corner:after{
+  content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0c58d,#685033 55%,#17100b 75%);box-shadow:0 0 3px #090604;left:42%;top:38%;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .cover-strap{
+  position:absolute;z-index:2;left:-1%;right:-1%;height:6.5%;
+  background:linear-gradient(180deg,#1b120d,#725638 20%,#3b291a 48%,#17100b 100%);
+  border-top:1px solid #a18458;border-bottom:2px solid #100b07;
+  box-shadow:0 3px 5px #09050399;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .strap-top{top:24%}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .strap-bottom{bottom:24%}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .cover-strap i{
+  position:absolute;left:43%;top:-28%;width:25%;height:155%;
+  border:3px ridge #8b704a;border-radius:3px;
+  background:linear-gradient(90deg,#21160f,#8b704a 35%,#332216 70%,#120c08);
+  box-shadow:0 1px 4px #080503;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .cover-strap i:after{
+  content:"";position:absolute;left:42%;top:35%;width:6px;height:6px;border-radius:50%;
+  background:#c0a16d;box-shadow:0 0 0 2px #24180f;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed .cover-hint{
+  bottom:5%;font-size:9px;letter-spacing:.18em;color:#bca176;text-shadow:0 1px 3px #090503;
+}
+body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-open .book-cover{
+  left:22px;width:calc(50% - 11px);height:auto;
+}
+@media(max-width:760px){
+  body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-closed{
+    width:min(390px,86vw);height:auto;aspect-ratio:.76;margin:10px auto 24px;
+  }
+  body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-open .book-cover{
+    left:10px;width:calc(50% - 5px);
+  }
+  body:not(.style-antique):not(.style-reading):not(.style-scroll) .cover-new-title{
+    font-size:clamp(18px,5vw,25px);letter-spacing:.07em;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -170,7 +271,7 @@ body.style-scroll .book.is-open{
 Выберите запись в каталоге слева, чтобы прочитать статью.
 
 Материалы, которые сейчас находятся в каталоге, — демонстрационные примеры оформления. Здесь ещё нет официальных сведений о каких-либо книжных циклах.</div><div id="articleExtras" class="article-extras"></div><div class="pageNo">✦ II ✦</div></section>
-<button class="book-cover" id="bookCover" type="button" aria-label="Открыть книгу" aria-pressed="false"><span class="cover-front"><span class="cover-ornament">✧ ❧ ✦ ❧ ✧</span><span class="cover-title">ENCYCLOPEDIA<br>OF WORLDS</span><span class="cover-subtitle">КНИГА МИРОВ</span><span class="cover-emblem">✧</span><span class="cover-hint" id="coverHint">Нажмите, чтобы открыть</span></span><span class="cover-back"><span class="cover-back-ornament">❧ ✦ ❧</span></span></button>
+<button class="book-cover" id="bookCover" type="button" aria-label="Открыть книгу" aria-pressed="false"><span class="cover-front"><span class="cover-corner corner-tl"></span><span class="cover-corner corner-tr"></span><span class="cover-corner corner-bl"></span><span class="cover-corner corner-br"></span><span class="cover-strap strap-top"><i></i></span><span class="cover-strap strap-bottom"><i></i></span><span class="cover-new-title">ЭНЦИКЛОПЕДИЯ<br>МИРОВ</span><span class="cover-ornament">✧ ❧ ✦ ❧ ✧</span><span class="cover-title">ENCYCLOPEDIA<br>OF WORLDS</span><span class="cover-subtitle">КНИГА МИРОВ</span><span class="cover-emblem">✧</span><span class="cover-hint" id="coverHint">Нажмите, чтобы открыть</span></span><span class="cover-back"><span class="cover-back-ornament">❧ ✦ ❧</span></span></button>
 </div></main><footer class="footer" id="footer">Encyclopedia of Worlds · Открытый проект · Содержание постепенно пополняется</footer>
 <script>
 let data=[];
