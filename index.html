@@ -260,6 +260,11 @@ body:not(.style-antique):not(.style-reading):not(.style-scroll) .book.is-open .b
   }
 }
 
+/* Новые декоративные элементы не затрагивают альтернативные оформления */
+body.style-antique .cover-new-title,body.style-antique .cover-corner,body.style-antique .cover-strap,
+body.style-reading .cover-new-title,body.style-reading .cover-corner,body.style-reading .cover-strap,
+body.style-scroll .cover-new-title,body.style-scroll .cover-corner,body.style-scroll .cover-strap{display:none!important}
+
 </style>
 </head>
 <body>
