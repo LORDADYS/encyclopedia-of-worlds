@@ -1,0 +1,40 @@
+name: Предложить исправление
+description: Сообщите об ошибке или предложите дополнение к статье.
+title: "[Исправление] "
+body:
+  - type: input
+    id: article
+    attributes:
+      label: Название статьи
+      description: Укажите мир и название статьи, к которой относится предложение.
+      placeholder: Например, Элдория — Серебряный лес
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Тип предложения
+      options:
+        - Исправить ошибку
+        - Добавить информацию
+        - Уточнить формулировку
+        - Сообщить о проблеме с отображением
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Что нужно изменить?
+      description: Опишите проблему и предложите исправленный вариант. Не публикуйте личные данные.
+      placeholder: Опишите предложение подробно…
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Источник (необязательно)
+      description: Добавьте ссылку на публичный источник, если он есть. Не вставляйте большие фрагменты защищённых книг.
+      placeholder: https://…
+    validations:
+      required: false
