@@ -58,7 +58,7 @@ body.dark .page.left,body.dark .page.right{background:linear-gradient(90deg,#252
 <body>
 <header class="top"><div class="brand"><div class="sigil">✧</div><div><strong>ENCYCLOPEDIA OF WORLDS</strong><small id="tagline">A living library of imagined realms</small></div></div><button class="tool menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuPanel">☰ Меню</button><nav class="tools menu-panel" id="menuPanel" aria-label="Настройки сайта"><a class="tool" id="suggestLink" href="https://author.today/pm/#2884255">Предложить исправление</a><button class="tool" id="style" aria-label="Сменить оформление">Стиль: Книга</button><button class="tool" id="lang">EN</button><button class="tool" id="theme" aria-label="Переключить тему">☾</button></nav></header>
 <main><div class="book"><div class="spine"></div>
-<section class="page left"><div class="ornament">❧ ✦ ❧</div><div class="eyebrow" id="collectionLabel">Открытая библиотека миров</div><h1 class="heroTitle" id="mainTitle">Книга миров</h1><p class="intro" id="intro">Каждый мир хранит свои истории. Откройте том и начните исследование.</p><div class="rule"></div><h2 class="sectionTitle" id="catalogTitle">Каталог знаний</h2><input class="search" id="search" type="search" placeholder="Найти статью, место, героя…"><div class="filters" id="filters"></div><div class="reader-actions"><button class="filter" id="randomEntry">Случайная статья</button><button class="filter" id="alphabetToggle">Алфавитный указатель</button><button class="filter" id="historyToggle">История просмотров</button></div><div id="alphabetPanel" class="extra-panel hide"></div><div id="historyPanel" class="extra-panel hide"></div><div class="entries" id="entries"></div><div class="pageNo">✦ I ✦</div></section>
+<section class="page left"><div class="ornament">❧ ✦ ❧</div><div class="eyebrow" id="collectionLabel">Открытая библиотека миров</div><h1 class="heroTitle" id="mainTitle">Книга миров</h1><p class="intro" id="intro">Каждый мир хранит свои истории. Откройте том и начните исследование.</p><div class="rule"></div><h2 class="sectionTitle" id="catalogTitle">Каталог знаний</h2><input class="search" id="search" type="search" placeholder="Найти статью, место, героя…"><div class="filters" id="filters"></div><div class="reader-actions"><button class="filter" id="randomEntry">Случайная статья</button><button class="filter" id="alphabetToggle">Алфавитный указатель</button><button class="filter" id="historyToggle">История просмотров</button><button class="filter" id="favoritesToggle">Избранное</button></div><div id="alphabetPanel" class="extra-panel hide"></div><div id="historyPanel" class="extra-panel hide"></div><div id="favoritesPanel" class="extra-panel hide"></div><div class="entries" id="entries"></div><div class="pageNo">✦ I ✦</div></section>
 <section class="page right" id="reading"><div class="ornament">✧</div><div class="eyebrow" id="rightEyebrow">Добро пожаловать</div><h2 class="articleTitle" id="articleTitle">У каждой легенды есть начало</h2><div class="rule"></div><div class="articleBody" id="articleBody">Это открытая энциклопедия вымышленных миров — место, где можно собирать сведения о персонажах, местах, событиях, предметах, существах и понятиях из книг и авторских вселенных.
 
 Выберите запись в каталоге слева, чтобы прочитать статью.
@@ -84,7 +84,7 @@ const cats=[["all",en?"All":"Все"],["Мир",en?"World":"Миры"],["Пер�
 $("filters").innerHTML=cats.map(([v,t])=>'<button class="filter '+(category===v?"active":"")+'" data-cat="'+v+'">'+t+'</button>').join("");
 document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderEntries()});
 renderEntries();
-$("randomEntry").textContent=en?"Random article":"Случайная статья";$("alphabetToggle").textContent=en?"A–Z index":"Алфавитный указатель";$("historyToggle").textContent=en?"Reading history":"История просмотров";
+$("randomEntry").textContent=en?"Random article":"Случайная статья";$("alphabetToggle").textContent=en?"A–Z index":"Алфавитный указатель";$("historyToggle").textContent=en?"Reading history":"История просмотров";$("favoritesToggle").textContent=en?"Favorites":"Избранное";
 }
 function renderEntries(){
 const q=$("search").value.trim().toLocaleLowerCase();
@@ -104,14 +104,19 @@ const labels={confirmed:en?"Verified":"Подтверждено",interpretation:
 const credibility=x.credibility?'<h3>'+(en?"Reliability":"Достоверность")+'</h3><span class="cred">'+escHTML(labels[x.credibility]||x.credibility)+'</span>':"";
 const source=x.source?'<h3>'+(en?"Sources":"Источники")+'</h3><p>'+escHTML(x.source)+'</p>':"";
 const rel=(x.relations||[]).map(r=>data.find(v=>v.id===r)).filter(Boolean);
+const favoriteIds=(()=>{try{return JSON.parse(localStorage.getItem("eow-favorites")||"[]")}catch(e){return []}})();
+const favoriteButton='<button class="related-link" id="favoriteCurrent">'+(favoriteIds.includes(id)?(en?"★ Remove from favorites":"★ Убрать из избранного"):(en?"☆ Add to favorites":"☆ В избранное"))+'</button>';
+const image=x.cover||x.image?'<img src="'+escHTML(x.cover||x.image)+'" alt="" style="max-width:100%;max-height:280px;object-fit:contain;display:block;margin:12px auto;border:1px solid #b69a6e"> ':"";
 const related=rel.length?'<h3>'+(en?"Related entries":"Связанные статьи")+'</h3>'+rel.map(v=>'<button class="related-link" data-related-id="'+escHTML(v.id)+'">'+escHTML(en?v.en:v.name)+'</button>').join(""):"";
-$("articleExtras").innerHTML=credibility+source+related;
+$("articleExtras").innerHTML=image+favoriteButton+credibility+source+related;
+$("favoriteCurrent").onclick=()=>{let f=[];try{f=JSON.parse(localStorage.getItem("eow-favorites")||"[]")}catch(e){}f=f.includes(id)?f.filter(v=>v!==id):[id,...f];try{localStorage.setItem("eow-favorites",JSON.stringify(f))}catch(e){}openEntry(id)};
 document.querySelectorAll("[data-related-id]").forEach(b=>b.onclick=()=>openEntry(b.dataset.relatedId));
 }
 $("search").addEventListener("input",renderEntries);
 $("randomEntry").onclick=()=>{if(data.length)openEntry(data[Math.floor(Math.random()*data.length)].id)};
 $("alphabetToggle").onclick=()=>{const p=$("alphabetPanel");p.classList.toggle("hide");if(!p.classList.contains("hide")){const sorted=[...data].sort((a,b)=>(en?a.en:a.name).localeCompare(en?b.en:b.name,en?"en":"ru"));p.innerHTML=sorted.map(x=>'<button data-alpha-id="'+escHTML(x.id)+'">'+escHTML(en?x.en:x.name)+'</button>').join("");p.querySelectorAll("[data-alpha-id]").forEach(b=>b.onclick=()=>openEntry(b.dataset.alphaId))}};
 $("historyToggle").onclick=()=>{const p=$("historyPanel");p.classList.toggle("hide");if(!p.classList.contains("hide")){let h=[];try{h=JSON.parse(localStorage.getItem("eow-reading-history")||"[]")}catch(e){}const items=h.map(id=>data.find(x=>x.id===id)).filter(Boolean);p.innerHTML=items.length?items.map(x=>'<button data-hist-id="'+escHTML(x.id)+'">'+escHTML(en?x.en:x.name)+'</button>').join(""):(en?"No reading history yet.":"История пока пуста.");p.querySelectorAll("[data-hist-id]").forEach(b=>b.onclick=()=>openEntry(b.dataset.histId))}};
+$("favoritesToggle").onclick=()=>{const p=$("favoritesPanel");p.classList.toggle("hide");if(!p.classList.contains("hide")){let f=[];try{f=JSON.parse(localStorage.getItem("eow-favorites")||"[]")}catch(e){}const items=f.map(id=>data.find(x=>x.id===id)).filter(Boolean);p.innerHTML=items.length?items.map(x=>'<button data-fav-id="'+escHTML(x.id)+'">'+escHTML(en?x.en:x.name)+'</button>').join(""):(en?"No favorites yet.":"Избранных статей пока нет.");p.querySelectorAll("[data-fav-id]").forEach(b=>b.onclick=()=>openEntry(b.dataset.favId))}};
 
 const menuToggle=$("menuToggle");
 function closeMenu(){document.body.classList.remove("menu-open");menuToggle.setAttribute("aria-expanded","false")}
