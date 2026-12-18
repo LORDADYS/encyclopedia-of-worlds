@@ -1,0 +1,72 @@
+[
+  {
+    "id": "eldoria",
+    "world": "Элдория",
+    "name": "Элдория",
+    "en": "Eldoria",
+    "type": "Мир",
+    "typeEn": "World",
+    "desc": "Демонстрационный мир — пример страницы мира и каталога.",
+    "enDesc": "A sample setting used to demonstrate the world page and catalogue."
+  },
+  {
+    "id": "silver",
+    "world": "Элдория",
+    "name": "Серебряный лес",
+    "en": "Silverwood",
+    "type": "Место",
+    "typeEn": "Place",
+    "desc": "Демонстрационная статья о древнем лесе, где высокие деревья хранят отголоски давно забытых песен. Запись показывает, как может выглядеть описание локации.",
+    "enDesc": "A sample entry about an ancient forest where tall trees keep echoes of forgotten songs. This entry demonstrates a location article."
+  },
+  {
+    "id": "lira",
+    "world": "Элдория",
+    "name": "Лира Ветророждённая",
+    "en": "Lyra Windborn",
+    "type": "Персонаж",
+    "typeEn": "Character",
+    "desc": "Демонстрационная карточка персонажа. Здесь можно будет разместить биографию, связи, историю появления и ссылки на связанные статьи.",
+    "enDesc": "A sample character profile. A full entry can include a biography, relationships, background, and links to related articles."
+  },
+  {
+    "id": "veoloria",
+    "world": "Вэолория",
+    "name": "Вэолория",
+    "en": "Veoloria",
+    "type": "Мир",
+    "typeEn": "World",
+    "desc": "Демонстрационный мир с парящими островами и городами на краю облачного моря.",
+    "enDesc": "A sample world of floating islands and cities above a sea of clouds."
+  },
+  {
+    "id": "sky",
+    "world": "Вэолория",
+    "name": "Море облаков",
+    "en": "Sea of Clouds",
+    "type": "Место",
+    "typeEn": "Place",
+    "desc": "Пример статьи о месте. В будущем здесь могут быть карта, описание регионов и связанные персонажи.",
+    "enDesc": "A sample location entry. Future entries may include maps, regions, and related characters."
+  },
+  {
+    "id": "ash",
+    "world": "Пепельные пределы",
+    "name": "Пепельные пределы",
+    "en": "Ashen Marches",
+    "type": "Мир",
+    "typeEn": "World",
+    "desc": "Демонстрационный мир для показа структуры каталога. Все названия и описания здесь служат примерами.",
+    "enDesc": "A sample setting demonstrating the catalogue structure. Names and descriptions here are examples."
+  },
+  {
+    "id": "ember",
+    "world": "Пепельные пределы",
+    "name": "Пепельный обет",
+    "en": "The Ashen Oath",
+    "type": "Событие",
+    "typeEn": "Event",
+    "desc": "Пример записи о событии: краткая суть, участники, последствия и ссылки на связанные статьи.",
+    "enDesc": "A sample event entry: summary, participants, consequences, and links to related articles."
+  }
+]
